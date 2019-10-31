@@ -1,10 +1,11 @@
 **Learning Handlebars**
 
 Adding handelbars to your project requires you to add the following script to your HTML page
-'<script src="https://cdnjs.cloudflare.com/ajax/libs/handlebars.js/2.0.0/handlebars.js"></script>'
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/handlebars.js/2.0.0/handlebars.js"></script>
 
 From there you create a template in your HTML page, this needs to be done in a <script> tag, with a special ID so your browser doesn't try to read it like a JavaScript file. In this you wrap your expressions in {{ }} double (or triple) curly braces. 
-'<script id = "my-template" type ="text/x-handlebars-template">
+ <script id = "my-template" type ="text/x-handlebars-template">
    <div> 
      <h3>{{name}}</h3>
      <p>{{age}}</p>
