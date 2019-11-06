@@ -3,6 +3,7 @@ npm i -g nodemon (will start and restart your server)
 
 require('dotenv').config();
 
+const superagent = require ('superagent');
 const express = require('express');
 const cors = require('cors');
 
@@ -16,10 +17,18 @@ app.use ('*', notFoundHandler);
 app.use(errorHandler);
 
 function locationHandler(request, response) {
-   let rawData = require('./data/geo.json');
-   let location - new Location('seattle', rawData);
+ ``  let rawData = require('./data/geo.json');``
+   ``let location - new Location('seattle', rawData);``
+   ``response.status(200).json(location);``
+}
+const url = `https: maps.googleapis..... .env.GEOCODE_API_KEY`
+
+superagent.get( url)
+  .then(data => {
+   let location - new Location(request.query.data, data.body);
    response.status(200).json(location);
 }
+
 function Location(city, locationData){
   this.search_query = city;
   this.formatted_query = locationData.results[0].formatted_address;
