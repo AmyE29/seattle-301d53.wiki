@@ -38,11 +38,18 @@ function Location(city, locationData){
 
 
 function weatherHandler(request, response) {
-   const weatherData = require('./data/darksky.json');
-   const weatherSummaries = [];
-
+ 
+const url =`https://api.darksky.net/forecast/${process.env.WEATHER_API_KEY}/$(request.query.data.latitude}, ${request.query.data.longitude}';
    weatherData.daily.data.forEach( (day) => {
    weatherSummaries.push (new Weather (day))
+
+superagent.get( url)
+  .then(weatherData => {
+   const weatherSummaries = [];
+   weatherData.body.daily.data.forEach ( (day) => {
+  weatherSummaries.push(new 
+   let location = new Location(request.query.data, data.body);
+   response.status(200).json(location);
    });
    response.status(200).json(data);
 }
