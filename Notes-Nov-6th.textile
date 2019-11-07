@@ -29,3 +29,24 @@ SELECT title, author publishedOn
 
 
 Intro to POSTGRESQL
+1. create database
+~ createdb demodb
+2. enter schema
+~ touch schema.sql
+
+open schema.sql
+
+1. DROP TABLE IF EXISTS people;
+
+2 CREATE TABLE people (
+   id SERIAL PRIMARY KEY, 
+   first_name VARCHAR(255),
+   last_name VARCHAR(255)
+);
+
+back to terminal
+psql -d demodb -f schema.sql 
+
+touch server.js 
+npm init -y 
+npm i express cors dotenv pg
